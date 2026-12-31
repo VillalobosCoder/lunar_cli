@@ -7,7 +7,7 @@ import (
 
 type Plugin interface {
 	Name() string
-	Run(out io.Writer) error
+	Run(out io.Writer, project *Project) error
 }
 
 type App struct {
@@ -20,8 +20,9 @@ func New(out io.Writer, plugins ...Plugin) *App {
 }
 
 func (a *App) Run() error {
+	project := &Project{}
 	for _, p := range a.plugins {
-		if err := p.Run(a.out); err != nil {
+		if err := p.Run(a.out, project); err != nil {
 			return fmt.Errorf("plugin %s: %w", p.Name(), err)
 		}
 	}

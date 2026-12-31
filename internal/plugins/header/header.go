@@ -3,6 +3,7 @@ package header
 import (
 	"fmt"
 	"io"
+	"lunar_cli/internal/core"
 	"lunar_cli/internal/ui"
 	"strings"
 )
@@ -32,7 +33,7 @@ type Plugin struct{}
 
 func (Plugin) Name() string { return "header" }
 
-func (Plugin) Run(out io.Writer) error {
+func (Plugin) Run(out io.Writer, _ *core.Project) error {
 	painter := ui.NewPainter(out)
 
 	var b strings.Builder
